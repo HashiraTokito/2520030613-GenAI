@@ -14,7 +14,7 @@ import torch.nn.functional as F
 # ==============================================================================
 # CLASSROOM MATRIX PRINTER
 # ==============================================================================
-def print_matrix(mat: torch.Tensor, title: str, row_labels: list[str] = None, col_labels: list[str] = None, show_row_sum: bool = False):
+def print_matrix(mat: torch.Tensor, title: str, row_labels: list[str] | None = None, col_labels: list[str] | None = None, show_row_sum: bool = False):
     print(f"\n{title}  [Shape: {tuple(mat.shape)}]")
     print("-" * 82)
     rows, cols = mat.shape
@@ -52,7 +52,7 @@ def scaled_dot_product_attention(
     K: torch.Tensor,
     V: torch.Tensor,
     causal: bool = False,
-    words: list[str] = None,
+    words: list[str] | None = None,
     label_prefix: str = ""
 ):
     d_k = Q.size(-1)
@@ -100,7 +100,7 @@ class MultiHeadSelfAttention(nn.Module):
         self.W_v = nn.Linear(d_model, d_model, bias=False)
         self.W_o = nn.Linear(d_model, d_model, bias=False)
 
-    def forward(self, X: torch.Tensor, causal: bool = True, words: list[str] = None):
+    def forward(self, X: torch.Tensor, causal: bool = True, words: list[str] | None = None):
         seq_len, _ = X.shape
 
         # Note: nn.Linear stores weights as (out_features, in_features), so X @ W.T is applied

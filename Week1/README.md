@@ -1,0 +1,1 @@
+Send a prompt to Gemini and handle temporary API errors.
